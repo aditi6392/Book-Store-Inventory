@@ -1,0 +1,33 @@
+package Book.Store.Inventory.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import lombok.Data;
+
+@Entity
+@Data
+public class Book {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Title is required")
+    private String title;
+
+    @NotBlank(message = "Author is required")
+    private String author;
+
+    @NotBlank(message = "ISBN is required")
+    private String isbn;
+
+    @Positive(message = "Price must be positive")
+    private double price;
+
+    private int stock;
+
+    private String category;
+
+    @Column(length = 1000)
+    private String description;
+}
